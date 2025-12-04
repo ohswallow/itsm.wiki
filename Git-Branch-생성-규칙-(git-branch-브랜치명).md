@@ -5,8 +5,7 @@
 - **bugfix/** 또는 **fix/** — 버그 수정: bugfix/login-error, fix/csrf-token.
 - **refactor/** — 코드 구조 변경: refactor/improve-performance.
 - **docs/** — 문서 변경: docs/api-guide.
-- **chore/** — 빌드·설정·의존성 등 잡일: chore/update-dependencies.  
-
+- **chore/** — 빌드·설정·의존성 등 잡일: chore/update-dependencies.
 - **test/** — 테스트 관련: test/integration-tests.
 - **hotfix/** — 긴급 수정 (프로덕션 대상): hotfix/security-vulnerability, hotfix/1.5.1.
 
