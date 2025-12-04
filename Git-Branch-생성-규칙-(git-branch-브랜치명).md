@@ -6,8 +6,8 @@
 - **refactor/** — 코드 구조 변경: refactor/improve-performance.
 - **docs/** — 문서 변경: docs/api-guide.
 - **chore/** — 빌드·설정·의존성 등 잡일: chore/update-dependencies.
-- **test/** — 테스트 관련: test/integration-tests.
-- **hotfix/** — 긴급 수정 (프로덕션 대상): hotfix/security-vulnerability, hotfix/1.5.1.
+- **test/** — 테스트 관련: test/integration-tests. (X)
+- **hotfix/** — 긴급 수정 (프로덕션 대상): hotfix/security-vulnerability, hotfix/1.5.1. (X)
 
 2. 기본 형식: <접두사>/<이슈번호>-<짧은-설명>
 - 예: feature/245-add-payment ; bugfix/402-fix-logout
