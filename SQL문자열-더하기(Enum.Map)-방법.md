@@ -1,4 +1,8 @@
-예
+# App 레벨 처리 (Enum.map)
+* 로직 구현이 유연함, 복잡한 조건 분기 가능, DB 비종속적
+* 대량 데이터 조회 시 반복문 비용 발생
+* 비즈니스 로직이 포함된 복잡한 데이터 가공 시
+
 ```
 defmodule MyApp.Accounts.User do
   use Ecto.Schema
