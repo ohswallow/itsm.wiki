@@ -9,7 +9,7 @@ User
   |> select([u], %{
     value: u.id,
     label: u.display_name,
-    tag_label: fragment("? || '(' || ? || ')'", u.display_name, u.employee_number),   # fragment 사용
+    tag_label: fragment("? || '(' || ? || ')'", u.display_name, u.employee_number),   # 예제 부분
     display_name: u.display_name,
     employee_number: u.employee_number,
     email: u.email,
