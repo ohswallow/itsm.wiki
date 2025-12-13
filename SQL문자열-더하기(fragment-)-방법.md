@@ -1,12 +1,19 @@
-# 1. 유의사항
-단순히 데이터를 표현하기 위해서 사용할때만 사용할것
-
-
-
-# 2. select문에 fragment 사용시와 Enum.map 처리의 차이점
-
-## 1) DB 레벨 처리 (fragment)	                 
+# 1. DB 레벨 처리 (fragment)	                 
 * 성능이 빠름 (데이터 전송량 최적화), 코드가 간결함	
 * SQL 문법이 복잡해질 수 있음, 디버깅이 어려움	
-* 단순 포맷팅, 정렬, 필터링, 집계 함수 사용 시	
+* 단순 포맷팅, 정렬, 필터링, 집계 함수 사용시
 
+# 2. 예
+```
+User
+  |> select([u], %{
+    value: u.id,
+    label: u.display_name,
+    # tag_label은 여기서 계산하지 않고 원본 데이터만 가져옵니다.
+    display_name: u.display_name,
+    employee_number: u.employee_number,
+    email: u.email,
+    organization: u.organization
+  })
+  |> Repo.all()
+```
