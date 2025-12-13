@@ -1,23 +1,28 @@
-# App 레벨 처리 (Enum.map)
+#1. App 레벨 처리 (Enum.map)
 * 로직 구현이 유연함, 복잡한 조건 분기 가능, DB 비종속적
 * 대량 데이터 조회 시 반복문 비용 발생
 * 비즈니스 로직이 포함된 복잡한 데이터 가공 시
 
+#2. Enum.map 예제
 ```
-defmodule MyApp.Accounts.User do
-  use Ecto.Schema
-  import Ecto.Changeset
+def list_users(params, user) do
+  User
+  |> select([u], %{
+    value: u.id,
+    label: u.display_name,
+    # tag_label은 여기서 계산하지 않고 원본 데이터만 가져옵니다.
+    display_name: u.display_name,
+    employee_number: u.employee_number,
+    email: u.email,
+    organization: u.organization
+  })
+  |> Repo.all()                    # 1. DB에서 조회 실행
+  |> Enum.map(&populate_tag_label/1) # 2. 조회된 결과 리스트를 순회하며 데이터 가공
+end
 
-  schema "users" do
-    field :display_name, :string
-    field :employee_number, :string
-    # DB에는 없지만 Struct에는 있는 가상 필드 (changeset에 필요시만 생성)
-    field :tag_label, :string, virtual: true
-  end
-
-  # 데이터를 가져온 후 채워넣고 싶다면(**함수를 정의 하는 위치가 중요**)
-  def populate_tag_label(user) do
-    %{user | tag_label: "#{user.display_name} (#{user.employee_number})"}
-  end
+# private 함수 혹은 모듈 함수 정의
+defp populate_tag_label(user_map) do
+  # 기존 맵에 tag_label 키를 추가
+  Map.put(user_map, :tag_label, "#{user_map.display_name}(#{user_map.employee_number})")
 end
 ```
