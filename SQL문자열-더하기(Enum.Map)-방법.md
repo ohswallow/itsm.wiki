@@ -15,7 +15,7 @@ defmodule MyApp.Accounts.User do
     field :tag_label, :string, virtual: true
   end
 
-  # 데이터를 가져온 후 채워넣고 싶다면
+  # 데이터를 가져온 후 채워넣고 싶다면(**함수를 정의 하는 위치가 중요**)
   def populate_tag_label(user) do
     %{user | tag_label: "#{user.display_name} (#{user.employee_number})"}
   end
