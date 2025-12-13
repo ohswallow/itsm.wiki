@@ -3,6 +3,7 @@
 * 대량 데이터 조회 시 반복문 비용 발생
 * 비즈니스 로직이 포함된 복잡한 데이터 가공 시
 
+
 # 2. Enum.map 예제
 ```
 def list_users(params, user) do
