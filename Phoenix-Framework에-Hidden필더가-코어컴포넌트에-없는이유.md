@@ -1,6 +1,6 @@
 # Hidden Field 사용금지
 
-**hidden값은 socket.assings에 assings명령어로 데이터름 할당할것**
+** ITSM 프로젝트에서 hidden값은 socket.assings에 assings명령어로 데이터름 할당할것**
 
 ### 1. Mass Assignment (대량 할당)
 > 공격자가 hidden 필드에 isAdmin이나 role 같은 민감한 속성을 추가하면, 서버에서 이를 검증 없이 바인딩할 경우 권한 상승 등의 문제가 발생할 수 있습니다.
