@@ -1,4 +1,4 @@
-### 등록 (Insert) → Ecto.build_assoc 사용 O
+### 1. 등록 (Insert) → Ecto.build_assoc 사용 O
 > 이유: "이 데이터의 부모(주인)가 누구인지" ID를 자동으로 채워주기 위해 필수입니다.
 > ITSM 예시: 로그인한 유저가 새 티켓 작성 시 (user_id 자동 주입).
 > user |> Ecto.build_assoc(:tickets)
@@ -7,10 +7,11 @@
 > 이유: 이미 DB에 저장된 데이터는 부모 ID를 가지고 있습니다. 다시 맺어줄 필요가 없습니다.
 > 방법: DB에서 조회(Repo.get)한 구조체를 바로 변경(changeset)합니다.
 
-### 한 줄 요약:
+### 3. 한 줄 요약:
 > "새끼(자식 데이터) 칠 때만 부모가 필요하고(build_assoc), 다 큰 놈 고칠 땐 부모가 필요 없다."
 
 
+### 4. 예제
 ```
 defmodule Itsm.Accounts.User do
 ..생략..
