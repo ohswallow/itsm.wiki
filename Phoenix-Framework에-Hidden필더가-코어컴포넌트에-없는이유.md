@@ -1,7 +1,7 @@
 # Hidden Field 사용금지
 
 1. Mass Assignment (대량 할당)
-공격자가 hidden 필드에 isAdmin이나 role 같은 민감한 속성을 추가하면, 서버에서 이를 검증 없이 바인딩할 경우 권한 상승 등의 문제가 발생할 수 있습니다.
+> 공격자가 hidden 필드에 isAdmin이나 role 같은 민감한 속성을 추가하면, 서버에서 이를 검증 없이 바인딩할 경우 권한 상승 등의 문제가 발생할 수 있습니다.
 2. Parameter Tampering (파라미터 변조)
 동일한 파라미터 이름을 여러 번 전송하여 서버의 파싱 로직을 혼란시키는 취약성입니다
 3. Hidden Field Manipulation (hidden 필드 조작)
