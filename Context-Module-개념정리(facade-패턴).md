@@ -6,6 +6,7 @@
 ### 2.Domain Context (하위) 
 각 도메인의 **단일 책임(CRUD)**만 수행.예: Requests, Approvals, Delegations
 delegations Context모듈은  delegation에 특화된 로직만 구성되어 있음
+예 : Requests는 request만 수정 입력하는 기능만 있어야함, 다른 Approvals를 입력하거나 수정하는 로직은 없어야합니다~
 예 : validate_delegator_overlap 메소드처럼 도메인 특화 메소드만 넣을것
 
 ### 3 Schema (최하위)
