@@ -1,3 +1,5 @@
+
+***
 ### Protocol이 뭔가요?
 Protocol은 "서로 다른 struct가 같은 함수 호출에 대해 각자 다르게 동작하게 만드는 방법" 입니다.
 Java의 interface, TypeScript의 interface와 유사한 개념입니다.
