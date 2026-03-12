@@ -37,6 +37,8 @@ defp build_items(instances) when is_list(instances),
   os_version)  engine_ver)   was_version)
 ```
 
+***
+
 ## 코드 예시
 ### 1단계: Protocol 정의 (한 번만)
 ```
@@ -71,3 +73,4 @@ ResourceCardData.to_card_item(any_instance)
 ```
 Elixir이 런타임에 struct 타입을 보고 해당하는 defimpl을 자동으로 찾아 실행합니다.
 Java에서 interface를 implements한 클래스의 메서드가 자동 호출되는 것과 같은 원리입니다.
+***
