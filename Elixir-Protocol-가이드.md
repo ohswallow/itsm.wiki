@@ -10,6 +10,7 @@ defp build_os_data(os),   do: %{name: os.os_type, badge: os.os_version, ...}
 defp build_db_data(db),   do: %{name: db.db_name, badge: db.engine_version, ...}
 defp build_was_data(was), do: %{name: was.was_name, badge: was.was_version, ...}
 # 타입이 추가될 때마다 Show 모듈 수정 필요
+```
 
 Protocol을 쓰면, 각 스키마가 자기 자신을 어떻게 표현할지 스스로 알고 있으므로 Show 모듈은 타입을 몰라도 됩니다.
 ```
@@ -18,6 +19,7 @@ defp build_items(instance) when is_struct(instance),
   do: [ResourceCardData.to_card_item(instance)]
 defp build_items(instances) when is_list(instances),
   do: Enum.map(instances, &ResourceCardData.to_card_item/1)
+```
 
 ### 구조 한눈에 보기
 ```
