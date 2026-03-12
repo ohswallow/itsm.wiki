@@ -13,7 +13,7 @@ defp build_was_data(was), do: %{name: was.was_name, badge: was.was_version, ...}
 
 Protocol을 쓰면, 각 스키마가 자기 자신을 어떻게 표현할지 스스로 알고 있으므로 Show 모듈은 타입을 몰라도 됩니다.
 ```
-✅ Protocol 사용 — Show 모듈은 build_items/1 하나로 모든 타입 처리
+# ✅ Protocol 사용 — Show 모듈은 build_items/1 하나로 모든 타입 처리
 defp build_items(instance) when is_struct(instance),
   do: [ResourceCardData.to_card_item(instance)]
 defp build_items(instances) when is_list(instances),
