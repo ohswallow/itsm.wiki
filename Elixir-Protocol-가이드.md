@@ -27,16 +27,14 @@ defp build_items(instances) when is_list(instances),
 ```
 ┌─────────────────────────────────────────────────┐
 │  resource_card_data.ex (Protocol 정의)          │
-│  "to_card_item/1 함수를 구현해라" 라는 계약     │
-└──────────────┬──────────────────────────────────┘
-               │ 각 스키마 모듈에서 구현 (defimpl)
-               │
-    ┌──────────┼──────────────┐
-    ▼          ▼              ▼
- os_instance  db_instance   was_instance
- .ex          .ex           .ex
- (os_type,    (db_name,     (was_name,
-  os_version)  engine_ver)   was_version)
+│  "to_card_item/1 함수를 구현해라" 라는 계약      │
+└────────────────────────────┬────────────────────┘
+                             │ 각 스키마 모듈에서 구현 (defimpl)
+                             │
+    ┌────────────────────────┼──────────────────────────┐
+    ▼                        ▼                          ▼
+os_instance.ex           db_instance.ex         was_instance.ex               
+(os_type,os_version)    (db_name,engine_ver)   (was_name, was_version)
 ```
 
 ***
