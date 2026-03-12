@@ -35,16 +35,20 @@ defp build_items(instances) when is_list(instances),
  .ex          .ex           .ex
  (os_type,    (db_name,     (was_name,
   os_version)  engine_ver)   was_version)
+```
 
-### 코드 예시
-1단계: Protocol 정의 (한 번만)
-elixir# lib/itsm/assets/resource_card_data.ex
+## 코드 예시
+### 1단계: Protocol 정의 (한 번만)
+```
+# lib/itsm/assets/resource_card_data.ex
 defprotocol Itsm.Assets.ResourceCardData do
   @doc "인스턴스를 resource_card가 이해하는 %{name, badge, details} 형태로 변환"
   def to_card_item(instance)
 end
-2단계: 각 스키마에서 구현 (타입마다)
-elixir# os_instance.ex 모듈 end 바깥에 추가
+```
+### 2단계: 각 스키마에서 구현 (타입마다)
+```
+# os_instance.ex 모듈 end 바깥에 추가
 defimpl Itsm.Assets.ResourceCardData, for: Itsm.OsInstances.OsInstance do
   def to_card_item(os) do
     %{
@@ -58,9 +62,12 @@ defimpl Itsm.Assets.ResourceCardData, for: Itsm.OsInstances.OsInstance do
     }
   end
 end
-3단계: 호출 (타입을 몰라도 됨)
-elixir# OsInstance를 넘기든, DbInstance를 넘기든 동일한 함수로 호출
+```
+### 3단계: 호출 (타입을 몰라도 됨)
+```
+# OsInstance를 넘기든, DbInstance를 넘기든 동일한 함수로 호출
 ResourceCardData.to_card_item(any_instance)
 # → %{name: "...", badge: "...", details: [...]}
+```
 Elixir이 런타임에 struct 타입을 보고 해당하는 defimpl을 자동으로 찾아 실행합니다.
 Java에서 interface를 implements한 클래스의 메서드가 자동 호출되는 것과 같은 원리입니다.
